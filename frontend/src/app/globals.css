@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-fraunces: 'Fraunces', Georgia, serif;
+  --font-plex-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-plex-mono: 'IBM Plex Mono', Menlo, monospace;
+
+  --ink-950: #15130F;
+  --marble-100: #EDE8DD;
+  --bronze-500: #A9824A;
+  --bronze-400: #BA9360;
+  --verdigris-500: #5E7B6C;
+  --terracotta-700: #7A4632;
+  --slate-500: #6B6860;
+  --border-hairline: rgba(107, 104, 96, 0.3);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--ink-950);
+  color: var(--marble-100);
+  font-family: var(--font-plex-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Focus ring — bronze, everywhere, non-negotiable */
+:focus-visible {
+  outline: 2px solid var(--bronze-500);
+  outline-offset: 2px;
+}
+
+/* Scrollbar — minimal, ink-toned */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--ink-950); }
+::-webkit-scrollbar-thumb { background: var(--slate-500); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bronze-500); }
+
+/* Type utilities used app-wide */
+.font-display { font-family: var(--font-fraunces); }
+.font-body    { font-family: var(--font-plex-sans); }
+.font-mono    { font-family: var(--font-plex-mono); }
+
+.text-display-xl { font-size: 3rem;    line-height: 1.1;  }
+.text-display-lg { font-size: 2.25rem; line-height: 1.15; }
+.text-display-md { font-size: 1.75rem; line-height: 1.2;  }
+.text-body-base  { font-size: 1rem;    line-height: 1.6;  }
+.text-body-sm    { font-size: 0.875rem;line-height: 1.5;  }
+.text-mono-base  { font-size: 0.875rem;line-height: 1.6;  }
+.text-mono-sm    { font-size: 0.8125rem;line-height: 1.5; }
+
+/* Eyebrow label — museum placard style */
+.eyebrow {
+  font-family: var(--font-plex-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate-500);
+}
+
+/* Hairline divider */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-hairline);
+  margin: 0;
+}
+
+/* Panel — sharp corners, hairline border, no shadow */
+.panel {
+  border: 1px solid var(--border-hairline);
+  background-color: var(--ink-950);
+}
+
+/* Elevated panel — marble fill (login card) */
+.panel-elevated {
+  background-color: var(--marble-100);
+  color: var(--ink-950);
+  border: 1px solid rgba(169, 130, 74, 0.2);
+}
+
+/* Button — primary bronze */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  background-color: var(--bronze-500);
+  color: var(--ink-950);
+  font-family: var(--font-plex-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+  text-decoration: none;
+}
+.btn-primary:hover { background-color: var(--bronze-400); }
+
+/* Button — ghost */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  color: var(--slate-500);
+  font-family: var(--font-plex-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--border-hairline);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+  text-decoration: none;
+}
+.btn-ghost:hover { color: var(--marble-100); border-color: var(--slate-500); }
+
+/* Animate in on page load — content block only */
+.animate-fade-rise {
+  animation: fadeRise 400ms ease-out forwards;
+}
+@keyframes fadeRise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise { animation: none; }
+}
